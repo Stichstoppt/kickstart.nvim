@@ -186,6 +186,23 @@ do
   --  See `:help hlsearch`
   vim.keymap.set('n', '<Esc>', '<cmd>nohlsearch<CR>')
 
+  -------------------------------------------------
+  ---------------- QUERTZ remaps ------------------
+  vim.keymap.set('n', 'z', 'y')
+  vim.keymap.set('n', 'zz', 'yy')
+  vim.keymap.set('n', 'Z', 'Y')
+  vim.keymap.set('v', 'z', 'y')
+
+  vim.keymap.set('n', 'y', 'z')
+  vim.keymap.set('n', 'yy', 'zz')
+  vim.keymap.set('n', 'Y', 'Z')
+
+  vim.keymap.set('n', 'ö', ';')
+  vim.keymap.set('n', 'Ö', ':')
+  vim.keymap.set({ 'n', 'v', 'o' }, ';;', '<<')
+  vim.keymap.set({ 'n', 'v', 'o' }, '::', '>>')
+  -------------------------------------------------
+
   -- Center when navigating with <C-d>, <C-u> and /
   vim.keymap.set('n', '<C-d>', '<C-d>zz')
   vim.keymap.set('n', '<C-u>', '<C-u>zz')
@@ -703,6 +720,9 @@ do
       --  For example, in C this would take you to the header.
       map('grD', vim.lsp.buf.declaration, '[G]oto [D]eclaration')
 
+      -- Remap autocompletion for QWERTZ layout
+      map('<C-z>', vim.lsp.completion.get, 'Trigger completion', 'i')
+
       -- The following two autocommands are used to highlight references of the
       -- word under your cursor when your cursor rests there for a little while.
       --    See `:help CursorHold` for information about when this is executed
@@ -958,6 +978,9 @@ do
       --
       -- See `:help blink-cmp-config-keymap` for defining your own keymap
       preset = 'default',
+
+      ['<C-z>'] = { 'select_and_accept' },
+      ['<C-y>'] = false,
 
       -- For more advanced Luasnip keymaps (e.g. selecting choice nodes, expansion) see:
       --    https://github.com/L3MON4D3/LuaSnip?tab=readme-ov-file#keymaps

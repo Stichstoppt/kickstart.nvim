@@ -187,7 +187,7 @@ do
   vim.keymap.set('n', '<Esc>', '<cmd>nohlsearch<CR>')
 
   -------------------------------------------------
-  ---------------- QUERTZ remaps ------------------
+  ---------------- QWERTZ remaps ------------------
   vim.keymap.set('n', 'z', 'y')
   vim.keymap.set('n', 'zz', 'yy')
   vim.keymap.set('n', 'Z', 'Y')
@@ -198,9 +198,11 @@ do
   vim.keymap.set('n', 'Y', 'Z')
 
   vim.keymap.set('n', 'ö', ';')
-  vim.keymap.set('n', 'Ö', ':')
-  vim.keymap.set({ 'n', 'v', 'o' }, ';;', '<<')
-  vim.keymap.set({ 'n', 'v', 'o' }, '::', '>>')
+  vim.keymap.set({ 'n', 'x' }, 'Ö', ':')
+  vim.keymap.set('n', ';;', '<<')
+  vim.keymap.set('n', '::', '>>')
+  vim.keymap.set('x', ';;', '<')
+  vim.keymap.set('x', '::', '>')
   -------------------------------------------------
 
   -- Center when navigating with <C-d>, <C-u> and /
@@ -209,8 +211,8 @@ do
   vim.keymap.set('n', 'n', 'nzz')
   vim.keymap.set('n', 'N', 'Nzz')
 
-  -- paste without yanking selected text
-  vim.keymap.set('v', '<leader>p', '"_dp', { desc = '[paste] without overwriting register' })
+  -- Visual P replaces the selection in place without changing the paste register.
+  vim.keymap.set('v', '<leader>p', 'P', { desc = 'Replace selection without overwriting register' })
 
   -- add line without switching to insert mode
   vim.keymap.set('n', '<leader>a', 'o<C-c>', { desc = '[a]ppend line staying in normal mode' })

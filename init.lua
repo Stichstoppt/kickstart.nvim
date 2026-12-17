@@ -103,6 +103,9 @@ do
   -- Set to true if you have a Nerd Font installed and selected in the terminal
   vim.g.have_nerd_font = false
 
+  -- Treat every .tex file as LaTeX; without this, files without \begin{...} are detected as plain TeX
+  vim.g.tex_flavor = 'latex'
+
   -- [[ Setting options ]]
   --  See `:help vim.o`
   -- NOTE: You can change these options as you wish!
